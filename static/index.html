@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KZT Forex Forecast — Вероятностный прогноз курсов</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <h1>KZT Forex Forecast</h1>
+    <p class="subtitle">Вероятностный прогноз курсов валют к тенге · Данные НБ РК</p>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Horizon -->
+  <section class="control-panel">
+    <div class="label-row">Горизонт прогноза</div>
+    <div class="btn-group" role="group" aria-label="Горизонт прогноза" id="horizonGroup">
+      <button class="btn-horizon" data-h="1w">1 нед.</button>
+      <button class="btn-horizon active" data-h="1m">1 мес.</button>
+      <button class="btn-horizon" data-h="3m">3 мес.</button>
+      <button class="btn-horizon" data-h="6m">6 мес.</button>
+      <button class="btn-horizon" data-h="1y">1 год</button>
+    </div>
+  </section>
+
+  <!-- Currency tabs -->
+  <section class="tabs-section">
+    <div class="tabs" id="currencyTabs">
+      <button class="tab active" data-c="USD">🇺🇸 USD</button>
+      <button class="tab" data-c="EUR">🇪🇺 EUR</button>
+      <button class="tab" data-c="RUB">🇷🇺 RUB</button>
+      <button class="tab" data-c="CNY">🇨🇳 CNY</button>
+      <button class="tab" data-c="GBP">🇬🇧 GBP</button>
+      <button class="tab" data-c="TRY">🇹🇷 TRY</button>
+    </div>
+  </section>
+
+  <!-- Macro indicators -->
+  <section class="section-card">
+    <h2 class="section-title">Макроэкономические индикаторы</h2>
+    <div class="macro-grid" id="macroGrid">
+      <div class="macro-loading">Загрузка данных…</div>
+    </div>
+    <div class="macro-updated" id="macroUpdated"></div>
+  </section>
+
+  <!-- EV summary -->
+  <section class="ev-bar" id="evBar">
+    <div class="ev-card">
+      <div class="ev-label">Текущий курс</div>
+      <div class="ev-value" id="evCurrent">—</div>
+    </div>
+    <div class="ev-card ev-card--main">
+      <div class="ev-label">Мат. ожидание</div>
+      <div class="ev-value" id="evExpected">—</div>
+    </div>
+    <div class="ev-card">
+      <div class="ev-label">Диапазон (базовый)</div>
+      <div class="ev-value" id="evRange">—</div>
+    </div>
+  </section>
+
+  <!-- Scenarios table -->
+  <section class="section-card">
+    <h2 class="section-title">Сценарии прогноза</h2>
+    <div class="table-wrap">
+      <table class="scenarios-table" id="scenariosTable">
+        <thead>
+          <tr>
+            <th>Сценарий</th>
+            <th>Вероятность</th>
+            <th>Диапазон, KZT</th>
+            <th>Центр</th>
+            <th>Условия</th>
+          </tr>
+        </thead>
+        <tbody id="scenariosTbody"></tbody>
+        <tfoot id="scenariosTfoot"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- Chart -->
+  <section class="section-card">
+    <h2 class="section-title">Прогнозные траектории</h2>
+    <div class="chart-wrap">
+      <canvas id="forecastChart" aria-label="График прогнозных траекторий курса"></canvas>
+    </div>
+  </section>
+
+  <!-- AI Analysis -->
+  <section class="section-card ai-section" id="aiSection">
+    <h2 class="section-title">ИИ-аналитика <span class="ai-badge">claude-sonnet-4-6</span></h2>
+    <div id="aiStatus" class="ai-status">
+      <div class="spinner"></div>
+      <span id="aiStatusText">Загружаем актуальные данные…</span>
+    </div>
+    <div id="aiAnalysis" class="ai-body" style="display:none"></div>
+    <div id="aiCachedBadge" class="cached-badge" style="display:none"></div>
+    <button id="aiRetryBtn" class="btn-retry" style="display:none" onclick="App.retry()">↺ Повторить</button>
+  </section>
+
+  <!-- Conclusion -->
+  <section class="section-card conclusion-section" id="conclusionSection" style="display:none">
+    <h2 class="section-title">Итоговое заключение</h2>
+    <div id="conclusionBody" class="conclusion-body"></div>
+  </section>
+</main>
+
+<footer class="disclaimer">
+  <div class="container">
+    <strong>Дисклеймер:</strong> Прогноз носит исключительно информационный характер и не является инвестиционной рекомендацией.
+    Актуальные официальные курсы: <a href="https://nationalbank.kz" target="_blank" rel="noopener">nationalbank.kz</a>.
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
